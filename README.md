@@ -8,8 +8,8 @@ Portal responsivo em HTML, CSS e JavaScript puro.
 3. Em **Settings → Pages**, escolha **Deploy from a branch**, selecione `main` e `/ (root)`.
 4. Salve e aguarde o endereço do GitHub Pages.
 
-## Observação sobre o Google
-O Novix tenta mostrar os resultados do Google dentro de um iframe. O Google pode bloquear esse tipo de incorporação por política própria; nesse caso, o link de alternativa abre os resultados diretamente no Google. Para uma pesquisa Google oficialmente incorporada, configure um mecanismo do Programmable Search Engine e substitua a área de pesquisa pelo código/ID fornecido pelo Google.
+## Notícias atualizadas
+A página carrega manchetes recentes do G1 (Brasil), BBC News Brasil (Internacional) e G1 Pop & Arte (Entretenimento), usando feeds RSS públicos convertidos pelo serviço RSS2JSON. A disponibilidade depende desses provedores e da conexão do visitante; se o serviço estiver indisponível, a página mostra links para os portais originais.
 
-## Abrir outros sites dentro do Novix
-Os atalhos usam um visualizador em iframe. Alguns sites externos podem impedir incorporação (por exemplo, por cabeçalhos de segurança ou login), e nesses casos o navegador pode não exibi-los dentro do portal.
+## Google e sites externos
+O Novix tenta mostrar resultados do Google e os demais sites dentro de áreas incorporadas. O Google e alguns sites externos podem bloquear esse tipo de exibição por políticas de segurança próprias. Nesses casos, use os links de alternativa ou abra o conteúdo no próprio site.
