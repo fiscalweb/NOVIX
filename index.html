@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b55">
+<meta name="description" content="Novix — seu portal de notícias, ferramentas, entretenimento e serviços.">
+<title>Novix — seu mundo em um só lugar</title>
+<style>
+:root{--navy:#071b55;--blue:#1264df;--cyan:#14c9e8;--ink:#172033;--muted:#647084;--line:#e7ebf2;--bg:#f3f6fb;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{background:#fff;color:var(--ink);padding:12px max(20px,calc((100% - 1200px)/2));display:grid;grid-template-columns:150px minmax(260px,650px) 42px;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);min-height:76px}
+.brand{display:flex;align-items:center;min-width:0}.brand img{display:block;width:138px;height:48px;object-fit:contain;object-position:left center}
+.search-area{width:100%;display:flex;align-items:center;gap:0;background:#f4f5f7;border:1px solid #e5e7eb;border-radius:28px;padding:3px 5px 3px 18px;box-shadow:0 2px 7px #18243b0d}
+.search-area:before{content:"⌕";font-size:25px;color:#667085;margin-right:10px;line-height:1}
+.search-area input{width:100%;min-width:0;border:0;background:transparent;padding:11px 4px;font-size:15px;outline:0;color:var(--ink)}
+.search-area button{border:0;border-radius:22px;padding:10px 20px;background:#1264df;color:white;font-weight:700;cursor:pointer;white-space:nowrap}
+.header-tools{color:#687386;font-size:20px;text-align:center}
+
+.nav{background:#fff;border-bottom:1px solid var(--line);padding:0 max(20px,calc((100% - 1200px)/2));display:flex;gap:26px;overflow:auto;white-space:nowrap}.nav a{padding:15px 0;color:#3c485c;font-weight:700}.nav a:hover{color:var(--blue)}
+main{max-width:1200px;margin:24px auto;padding:0 20px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.welcome h1{font-size:28px;margin:0;color:#10265b}.welcome p{margin:3px 0 0;color:var(--muted)}.date{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:18px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 20px #10265b0a}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h2{font-size:18px;margin:0}.panel-head a{color:var(--blue);font-size:13px;font-weight:700}
+.search-panel{grid-column:1/-1;display:none}.search-panel .inside{padding:14px}.google-frame{width:100%;height:440px;border:1px solid var(--line);border-radius:12px;background:#fff}.search-note{font-size:12px;color:var(--muted);margin:8px 4px 0}.search-fallback{color:var(--blue);font-weight:700}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;min-height:235px}.hero-art{background:linear-gradient(135deg,#071b55,#1264df 65%,#13c5df);color:white;padding:26px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden}.hero-art:before{content:"N";position:absolute;right:8px;top:-65px;font-size:290px;font-weight:900;color:#ffffff12}.hero-art small{letter-spacing:2px;text-transform:uppercase;color:#b9edff}.hero-art h2{font-size:29px;line-height:1.12;margin:10px 0}.hero-art p{margin:0;color:#e0f2fe}.hero-links{padding:18px;display:grid;gap:10px}.story{padding:12px;border-radius:10px;background:#f6f8fc}.story strong{display:block}.story span{font-size:12px;color:var(--muted)}
+.side-stack{display:grid;gap:18px;align-content:start}.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px}.quick{padding:13px 10px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:10px;min-height:68px;transition:.18s;background:#fff}.quick:hover,.app:hover{transform:translateY(-2px);border-color:#9bc4ff;box-shadow:0 6px 18px #1264df14}.ico{width:36px;height:36px;border-radius:11px;background:#eaf2ff;color:#125bd1;display:grid;place-items:center;font-size:18px;flex-shrink:0}.quick b{font-size:13px}.quick small{display:block;color:var(--muted);font-size:11px}
+.section{margin-top:22px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}.section-title h2{font-size:21px;margin:0;color:#10265b}.section-title span{font-size:12px;color:var(--muted)}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.app{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:12px;align-items:center;min-height:78px;transition:.18s}.app .ico{width:42px;height:42px;font-size:20px}.app b{font-size:14px}.app small{display:block;color:var(--muted);font-size:11px}
+.shop{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px;background:linear-gradient(110deg,#fff7ed,#fff);border:1px solid #fed7aa;border-radius:16px}.shop h2{margin:0 0 4px;font-size:21px}.shop p{margin:0;color:#76543a}.shop a{background:#f97316;color:white;font-weight:700;padding:12px 18px;border-radius:24px;white-space:nowrap}
+footer{max-width:1200px;margin:28px auto 0;padding:22px 20px 35px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.topbar{grid-template-columns:115px minmax(0,1fr) 28px;gap:12px;padding:10px 16px}.brand img{width:112px;height:42px}.search-area{min-width:0}.search-area button{padding:9px 14px}.layout{grid-template-columns:1fr}.apps{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:210px}.google-frame{height:380px}}
+@media(max-width:520px){.topbar{grid-template-columns:88px minmax(0,1fr) 20px;padding:9px 10px;gap:8px;min-height:62px}.brand img{width:86px;height:36px}.search-area{min-width:0;padding-left:11px}.search-area:before{font-size:21px;margin-right:5px}.search-area input{font-size:13px;padding:9px 2px}.search-area button{padding:8px 11px;font-size:12px}.header-tools{font-size:16px}.nav{padding:0 14px;gap:20px}main{padding:0 12px;margin:18px auto}.welcome{align-items:start;flex-direction:column}.welcome h1{font-size:24px}.apps{grid-template-columns:1fr 1fr;gap:8px}.app{padding:10px;gap:8px}.app .ico{width:34px;height:34px}.shop{align-items:flex-start;flex-direction:column}.shop a{white-space:normal}.quick-grid{gap:8px;padding:10px}.quick{padding:10px 8px}.quick b{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#inicio" aria-label="Novix início"><img src="assets/novix-logo.webp" alt="NOVIX"></a>
+  <form class="search-area" id="googleForm" role="search">
+    <input id="googleQuery" type="search" placeholder="Pesquisar no Google..." aria-label="Pesquisar no Google" required>
+    <button type="submit">Buscar</button>
+  </form>
+  <div class="header-tools" aria-hidden="true">⚙</div>
+</header>
+<nav class="nav" aria-label="Navegação principal">
+  <a href="#inicio">Início</a><a href="#noticias">Notícias</a><a href="#ferramentas">Ferramentas</a><a href="#entretenimento">Entretenimento</a><a href="#loja">Shopee</a>
+</nav>
+<main id="inicio">
+  <div class="welcome"><div><h1>Bem-vindo ao Novix</h1><p>Notícias, ferramentas, diversão e serviços em um só lugar.</p></div><div class="date" id="today"></div></div>
+  <section class="panel search-panel">
+    <div class="panel-head"><h2>🔎 Pesquisa Google</h2><a href="https://www.google.com" target="_blank" rel="noopener">Abrir Google ↗</a></div>
+    <div class="inside">
+      <iframe class="google-frame" id="googleFrame" name="googleFrame" title="Resultados da pesquisa Google" src="about:blank"></iframe>
+      <p class="search-note">Digite sua pesquisa na barra azul acima. Se o Google impedir a exibição incorporada no navegador, use <a class="search-fallback" id="googleFallback" href="https://www.google.com" target="_blank" rel="noopener">Abrir resultados no Google</a>. Essa restrição é definida pelo próprio Google.</p>
+    </div>
+  </section>
+  <div class="layout section" id="noticias">
+    <section class="panel">
+      <div class="panel-head"><h2>📰 Notícias e destaques</h2><a href="https://fiscalweb.github.io/MSN-NOVIX/" target="novixContent">Ver portal</a></div>
+      <div class="hero">
+        <div class="hero-art"><small>Novix em destaque</small><h2>O que acontece no mundo?</h2><p>Acesse notícias, clima, esportes e atualidades pelo portal Novix.</p></div>
+        <div class="hero-links">
+          <a class="story" href="https://fiscalweb.github.io/MSN-NOVIX/" target="novixContent"><strong>MSN Novix</strong><span>Notícias e conteúdos personalizados</span></a>
+          <a class="story" href="https://fiscalweb.github.io/CLIMA/" target="novixContent"><strong>Novix Clima</strong><span>Consulte o clima</span></a>
+          <a class="story" href="https://fiscalweb.github.io/ECONOMIA/" target="novixContent"><strong>Economia</strong><span>Informações e notícias econômicas</span></a>
+        </div>
+      </div>
+    </section>
+    <aside class="side-stack">
+      <section class="panel"><div class="panel-head"><h2>⚡ Acesso rápido</h2></div><div class="quick-grid">
+        <a class="quick" href="https://fiscalweb.github.io/CALCULADORA/" target="novixContent"><span class="ico">🧮</span><span><b>Calculadora</b><small>Cálculos rápidos</small></span></a>
+        <a class="quick" href="https://fiscalweb.github.io/CRIAR-QR-CODE/" target="novixContent"><span class="ico">▦</span><span><b>Criar QR Code</b><small>Gerar código</small></span></a>
+        <a class="quick" href="https://fiscalweb.github.io/XML-PARA-DANFE/" target="novixContent"><span class="ico">📄</span><span><b>XML para DANFE</b><small>Nota fiscal</small></span></a>
+        <a class="quick" href="https://fiscalweb.github.io/Transformar-meu-arquivo-em-PDF/" target="novixContent"><span class="ico">📕</span><span><b>Converter PDF</b><small>Transformar arquivos</small></span></a>
+      </div></section>
+      <section class="panel"><div class="panel-head"><h2>🌤️ Mais acessados</h2></div><div class="quick-grid">
+        <a class="quick" href="https://fiscalweb.github.io/NOVIX-SENHAS/" target="novixContent"><span class="ico">🔐</span><span><b>Senhas</b><small>Novix Senhas</small></span></a>
+        <a class="quick" href="https://fiscalweb.github.io/NOVIX-IMAGEM/" target="novixContent"><span class="ico">🖼️</span><span><b>Imagens</b><small>Novix Imagem</small></span></a>
+      </div></section>
+    </aside>
+  </div>
+  <section class="section" id="ferramentas"><div class="section-title"><h2>🧰 Ferramentas e serviços</h2><span>Seus sites reunidos no Novix</span></div><div class="apps" id="toolsGrid"></div></section>
+  <section class="section" id="entretenimento"><div class="section-title"><h2>🎬 Entretenimento</h2><span>Assista, ouça e divirta-se</span></div><div class="apps" id="funGrid"></div></section>
+  <section class="section" id="loja"><div class="shop"><div><h2>🛍️ Vitrine de ofertas Shopee</h2><p>Confira os produtos selecionados na sua vitrine de afiliado.</p></div><a href="https://collshp.com/rogeriop.silva149?view=storefront" target="novixContent" rel="noopener">Visitar minha vitrine →</a></div></section>
+  <section class="section panel" id="contentPanel" style="display:none">
+    <div class="panel-head"><h2 id="contentTitle">Novix</h2><a href="#" id="closeContent">Fechar ✕</a></div>
+    <iframe id="contentFrame" title="Conteúdo Novix" style="width:100%;height:650px;border:0;background:white"></iframe>
+  </section>
+</main>
+<footer><span>© <span id="year"></span> Novix. Todos os direitos reservados.</span><span>Um portal para facilitar seu dia.</span></footer>
+<script>
+const tools = [
+ ["Chat GPT","🤖","Assistente de inteligência artificial","https://fiscalweb.github.io/chatGBT/"],
+ ["Nuvem","☁️","Novix Nuvem","https://fiscalweb.github.io/NUVEM-NOVIX/"],
+ ["Email","✉️","Novix Email","https://fiscalweb.github.io/Novix-mail/"],
+ ["Social","👥","Novix Social","https://fiscalweb.github.io/NOVIX-SOCIAL/"],
+ ["Finance","💰","Novix Finance","https://fiscalweb.github.io/NOVIX-FINANCE/"],
+ ["Tradutor","🌐","Traduzir textos","https://fiscalweb.github.io/NOVIX-TRADUTOR/"],
+ ["Excel Online","📊","Planilhas online","https://fiscalweb.github.io/Novix-excel-online/"],
+ ["Word Online","📝","Documentos online","https://fiscalweb.github.io/Novix-word-online/"],
+ ["Novix Clima","🌦️","Previsão do tempo","https://fiscalweb.github.io/CLIMA/"],
+ ["Cripto","₿","Criptomoedas","https://fiscalweb.github.io/CRIPTO/"]
+];
+const fun = [
+ ["Novix Play","▶️","Vídeos e entretenimento","https://fiscalweb.github.io/NOVIX-PLAY/"],
+ ["Play Fly","🕹️","Novix Play Fly","https://fiscalweb.github.io/NOVIX-PLAY-FLY/"],
+ ["Novix MTV","🎵","Música e clipes","https://fiscalweb.github.io/NOVIX-MTV/"],
+ ["Novix TV","📺","TV online","https://fiscalweb.github.io/NOVIX-TV/"],
+ ["Receitas","🍲","Ideias para cozinhar","https://fiscalweb.github.io/RECEITAS/"],
+ ["Novelas","🎭","Novelas","https://fiscalweb.github.io/NOVELAS/"],
+ ["Dorama","🌸","Dramas asiáticos","https://fiscalweb.github.io/NOVIX-DORAMA/"]
+];
+function render(items,id){document.getElementById(id).innerHTML=items.map(([name,icon,desc,url])=>`<a class="app" href="${url}" target="novixContent" rel="noopener"><span class="ico">${icon}</span><span><b>${name}</b><small>${desc}</small></span></a>`).join("")}
+render(tools,"toolsGrid");render(fun,"funGrid");
+document.getElementById("today").textContent=new Intl.DateTimeFormat("pt-BR",{weekday:"long",day:"2-digit",month:"long"}).format(new Date());
+document.getElementById("year").textContent=new Date().getFullYear();
+const form=document.getElementById("googleForm"),q=document.getElementById("googleQuery"),frame=document.getElementById("googleFrame"),fallback=document.getElementById("googleFallback");
+form.addEventListener("submit",e=>{e.preventDefault();const query=q.value.trim();if(!query)return;const url="https://www.google.com/search?igu=1&q="+encodeURIComponent(query);frame.src=url;fallback.href="https://www.google.com/search?q="+encodeURIComponent(query);const resultsPanel=document.querySelector(".search-panel");resultsPanel.style.display="block";resultsPanel.scrollIntoView({behavior:"smooth",block:"start"});});
+/* Links from the directory open in a shared in-page viewer instead of creating a new tab. */
+document.querySelectorAll('a[target="novixContent"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const panel=document.getElementById("contentPanel"),viewer=document.getElementById("contentFrame");document.getElementById("contentTitle").textContent=a.textContent.trim()||"Novix";viewer.src=a.href;panel.style.display="block";panel.scrollIntoView({behavior:"smooth",block:"start"});}));
+document.getElementById("closeContent").addEventListener("click",e=>{e.preventDefault();document.getElementById("contentPanel").style.display="none";document.getElementById("contentFrame").src="about:blank";});
+</script>
+</body></html>
